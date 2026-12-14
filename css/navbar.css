@@ -67,3 +67,68 @@ header {
   }
 }
 
+
+/* CTA-knop rechts in de navbar: licht, zodat hij opvalt op het groen */
+.nav-cta {
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-active-bg: #ffffff;
+  /* Geen rand: overflow:hidden knipt de vulling af aan de binnenkant van een rand,
+     waardoor er een wit lijntje van 1px overbleef. De 1px zit nu in de padding. */
+  --bs-btn-border-width: 0;
+  position: relative;
+  isolation: isolate; /* houdt de vulling achter de tekst maar boven de witte achtergrond */
+  overflow: hidden;
+  color: var(--hs-groen);
+  font-weight: 600;
+  border-radius: var(--hs-pil);
+  padding: calc(0.6rem + 1px) calc(1.25rem + 1px);
+  white-space: nowrap;
+  /* Direct op gang, daarna lang en zacht uitlopen tot stilstand */
+  --nav-cta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-cta-duur: 0.55s;
+  transition: color var(--nav-cta-duur) var(--nav-cta-ease),
+    background-color 0s;
+}
+/* Hover: donkergroen veegt van onder naar boven de knop in */
+.nav-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hs-groen-donker);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--nav-cta-duur) var(--nav-cta-ease);
+}
+.nav-cta:hover,
+.nav-cta:focus-visible,
+.nav-cta:active {
+  color: var(--hs-tekst);
+  /* Pas als de vulling klaar is wordt ook de knop zelf donkergroen. Anders schemert
+     de witte achtergrond als dun randje langs de afgeronde rand van de vulling. */
+  background-color: var(--hs-groen-donker);
+  transition: color var(--nav-cta-duur) var(--nav-cta-ease),
+    background-color 0s var(--nav-cta-duur);
+}
+.nav-cta:hover::before,
+.nav-cta:focus-visible::before,
+.nav-cta:active::before {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta::before {
+    transition: opacity var(--hs-snel) linear;
+    transform: none;
+    opacity: 0;
+  }
+  .nav-cta:hover::before,
+  .nav-cta:focus-visible::before,
+  .nav-cta:active::before {
+    opacity: 1;
+  }
+}
+@media (max-width: 991.98px) {
+  .nav-cta {
+    margin-bottom: 0.75rem;
+  }
+}
