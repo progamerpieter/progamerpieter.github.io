@@ -44,6 +44,7 @@ const NAV_LINKS = [
           <div class="collapse navbar-collapse navbar-dropshadow" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">${items}
             </ul>
+            <a class="btn btn-light nav-cta" href="/contact.html">Video aanvragen</a>
           </div>
         </div>
       </nav>`;
